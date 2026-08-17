@@ -27,8 +27,7 @@ const sortedPosts = allPosts.sort((a, b) => {
             {formatDate(post.data.date)}
             </time>
         </span>
-            <h3>{post.data.title}</h3>
-            <span>{post.data.desc}</span>
+            <h4>{post.data.title}</h4>
         </article></a>
         ))}
     </section>
@@ -38,15 +37,16 @@ const sortedPosts = allPosts.sort((a, b) => {
 
 .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, 23rem);
-    grid-template-rows: repeat(auto-fit, 11rem);
-    gap: 0rem;
+    gap: .5rem 1rem;
     justify-self: stretch;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    grid-template-rows: repeat(auto-fit, 7.7rem);
 }
 
 .card {
     overflow: hidden;
-    height: 11rem;
+    max-width: 23rem;
+    height: 7.7rem;
 }
 
 a {
@@ -60,15 +60,14 @@ a:hover {
 }
 
 article {
-  margin-block-start: 2rem;
-  margin-inline-end: 2rem;
-  padding-inline: 1rem;
+  padding-inline: .7rem;
   padding-block: .5rem;
   border-inline-start: 1rem solid;
   border-block-end: .2rem solid;
   border-inline-end: .1rem solid;
   border-block-start: .1rem solid;
-  height: 9rem;
+  height: 7.5rem;
+  max-width: 22rem;
 }
 
 </style>
