@@ -9,6 +9,7 @@ const blog = defineCollection({
     title: z.string(),
     date: z.date(),
     desc: z.string(),
+    draft: z.boolean().optional(),
   }),
 });
 
@@ -17,7 +18,7 @@ const misc = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.date(),
-    desc: z.string(),
+    draft: z.boolean().optional(),
   }),
 });
 
