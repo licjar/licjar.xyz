@@ -11,8 +11,8 @@
   "dependencies": {
     "@astrojs/mdx": "^7.0.5",
     "@astrojs/rss": "^4.0.17",
-    "@fontsource-variable/noto-sans": "^5.2.10",
-    "@fontsource-variable/source-code-pro": "^5.2.7",
+    "@fontsource-variable/noto-sans": "^5.3.0",
+    "@fontsource-variable/source-code-pro": "^5.3.1",
     "astro": "^7.1.6",
     "rehype-katex": "^7.0.1",
     "remark-denden-ruby": "^0.3.1",
