@@ -133,9 +133,11 @@ section[data-footnotes] {
 
     & ul {
       list-style-type: disc;
+      display: flow-root;
     }
     & ol {
       list-style-type: decimal;
+      display: flow-root;
     }
     & li {
       margin-block: 0.5rem;
