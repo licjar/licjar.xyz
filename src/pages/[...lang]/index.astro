@@ -207,11 +207,11 @@ const desc = lang === 'en' ? "Licjar's website" : "りちゃのウェブサイ�
   }
 
   .dial-bg.is-selected {
-    opacity: 0.2;
+    opacity: 0;
   }
 
   .dial-bg.is-other {
-    opacity: 0;
+    opacity: 0.2;
   }
 
   .lang-label {
@@ -224,11 +224,11 @@ const desc = lang === 'en' ? "Licjar's website" : "りちゃのウェブサイ�
   }
 
   .lang-label.is-selected {
-    fill: #132028;
+    fill: #f8c067;
   }
 
   .lang-label.is-other {
-    fill: #f8c067;
+    fill: #132028;
   }
 
   .lang-switch:hover .dial-bg.is-selected,
@@ -241,10 +241,6 @@ const desc = lang === 'en' ? "Licjar's website" : "りちゃのウェブサイ�
     opacity: 1;
   }
 
-  .lang-switch:hover .lang-label.is-other,
-  .lang-switch.is-switching .lang-label.is-other {
-    fill: #132028;
-  }
 </style>
 
 <script is:inline>
