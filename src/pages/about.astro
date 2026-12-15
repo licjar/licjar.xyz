@@ -9,7 +9,7 @@ if (!entry) return Astro.redirect('/404');
 const { Content } = await render(entry);
 ---
 
-<Layout title = {entry.data.title} theme = "about">
+<Layout title = {entry.data.title} desc = {entry.data.desc} theme = "about">
   <about id="content-wrap">
     <div class="title">
     <h1>{entry.data.title}</h1>

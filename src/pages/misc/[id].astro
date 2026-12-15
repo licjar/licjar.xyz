@@ -17,7 +17,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<Layout title = `${post.data.title} - MISC` theme = "misc">
+<Layout title = `${post.data.title} - MISC` desc = `${post.data.desc}` theme = "misc">
     <article id="content-wrap">
       <div class="title">
         <h1>{post.data.title}</h1>

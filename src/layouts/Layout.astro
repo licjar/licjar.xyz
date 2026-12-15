@@ -7,12 +7,13 @@ import '../styles/global.css'
 
 interface Props {
 	title: string;
+	desc: string;
 	theme: 'top' | 'etc' | 'about' | 'blog' | 'misc';
 	header?: boolean;
 	footer?: boolean;
 }
 
-const { title, theme, header=true, footer=true} = Astro.props;
+const { title, desc, theme, header=true, footer=true} = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
 ---
 
@@ -26,6 +27,7 @@ const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site
 		rel="stylesheet"
 		href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css"
 		/>
+		<meta name="description" content={desc} />
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
 		<meta name="format-detection" content="telephone=no" />
