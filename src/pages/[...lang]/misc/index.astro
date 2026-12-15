@@ -1,26 +1,31 @@
 ---
-import Layout from "../../layouts/Layout.astro"
-import { formatDate } from "../../utils"
+import Layout from "../../../layouts/Layout.astro";
+import { formatDate } from "../../../utils";
+import { getLangFromParam, getLangStaticPaths, isEntryInLang, localePath, stripLangPrefix } from "../../../i18n";
 import { getCollection } from "astro:content";
 
-const allPosts = await getCollection('misc', ({ data }) => {
+export const getStaticPaths = getLangStaticPaths;
+
+const lang = getLangFromParam(Astro.params.lang);
+
+const allPosts = await getCollection('misc', ({ id, data }) => {
+  if (!isEntryInLang(id, lang)) return false;
   return import.meta.env.PROD ? data.draft !== true : true;
 });
 
 const sortedPosts = allPosts.sort((a, b) => {
-    const diff =  b.data.date.valueOf() - a.data.date.valueOf()
+    const diff = b.data.date.valueOf() - a.data.date.valueOf();
     if (diff !== 0) {
         return diff;
     }
-    return a.id.localeCompare(b.id)
+    return a.id.localeCompare(b.id);
 });
-
 ---
 
-<Layout title = "MISC" theme = "misc">
+<Layout title="MISC" theme="misc" lang={lang}>
     <section class="grid">
        {sortedPosts.map(post => (
-        <a class="card" href={`/misc/${post.id}`}>
+        <a class="card" href={localePath(lang, `/misc/${stripLangPrefix(post.id, lang)}/`)}>
         <article>
         <span>
             <time>
