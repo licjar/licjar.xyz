@@ -4,7 +4,7 @@ import { z } from 'astro/zod';
 
 
 const blog = defineCollection({
-  loader: glob({ pattern: "*.mdx", base: "src/content/blog" }),
+  loader: glob({ pattern: "**/*.mdx", base: "src/content/blog" }),
   schema: z.object({
     title: z.string(),
     date: z.date(),
@@ -14,7 +14,7 @@ const blog = defineCollection({
 });
 
 const misc = defineCollection({
-  loader: glob({ pattern: "*.mdx", base: "src/content/misc" }),
+  loader: glob({ pattern: "**/*.mdx", base: "src/content/misc" }),
   schema: z.object({
     title: z.string(),
     date: z.date(),
@@ -24,7 +24,7 @@ const misc = defineCollection({
 });
 
 const about = defineCollection({
-  loader: glob({ pattern: "*.mdx", base: "src/content/about"}),
+  loader: glob({ pattern: "**/*.mdx", base: "src/content/about" }),
   schema: z.object({
     title: z.string(),
     date: z.date(),

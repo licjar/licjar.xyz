@@ -1,26 +1,29 @@
 ---
 import Header from '../layouts/Header.astro';
 import Footer from '../layouts/Footer.astro';
+import { localePath, type Lang } from '../i18n';
 import '@fontsource-variable/noto-sans';
 import '@fontsource-variable/source-code-pro';
 import '../styles/global.css'
 
 interface Props {
 	title: string;
-	desc: string;
+	desc?: string;
 	theme: 'top' | 'etc' | 'about' | 'blog' | 'misc';
+	lang?: Lang;
 	header?: boolean;
 	footer?: boolean;
 }
 
-const { title, desc, theme, header=true, footer=true} = Astro.props;
+const { title, desc = '', theme, lang = 'ja', header=true, footer=true } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
+const rssPath = localePath(lang, '/rss.xml').replace(/^\//, '');
 ---
 
-<html lang="ja">
+<html lang={lang}>
 	<head>
 		<meta charset="utf-8" />
-		<link rel="alternate" type="application/rss+xml" title="LICJAR.XYZ" href={new URL("rss.xml", Astro.site)} />
+		<link rel="alternate" type="application/rss+xml" title="LICJAR.XYZ" href={new URL(rssPath, Astro.site)} />
 		<link rel="icon" type="image/png" href="/images/expo-center.png" />
 		<link rel="canonical" href={canonicalURL} />
 		<link
@@ -34,11 +37,11 @@ const canonicalURL = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site
 		<title>{title}</title>
 	</head>
 	<body>
-		{header !== false && <Header theme={theme}/>}
+		{header !== false && <Header theme={theme} lang={lang} />}
 		<main class={theme}>
 		<slot />
 		</main>
-		{footer !== false && <Footer theme={theme}/>}
+		{footer !== false && <Footer theme={theme} lang={lang} />}
 	</body>
 </html>
 

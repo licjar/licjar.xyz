@@ -1,0 +1,305 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { getLangFromParam, getLangStaticPaths, localePath } from "../../i18n";
+
+export const getStaticPaths = getLangStaticPaths;
+
+const lang = getLangFromParam(Astro.params.lang);
+const otherLang = lang === 'ja' ? 'en' : 'ja';
+const desc = lang === 'en' ? "Licjar's website" : "りちゃのウェブサイト";
+---
+
+<Layout title="LICJAR.XYZ" desc={desc} theme="top" lang={lang} header={false} footer={false}>
+  <div class="radial-container">
+    <div id="stage" class="stage">
+      <div class="pivot-point">
+        <a href={localePath(lang, '/about/')} class="radial-link about">ABOUT</a>
+        <a href={localePath(lang, '/blog/')} class="radial-link blog">BLOG</a>
+        <a href={localePath(lang, '/misc/')} class="radial-link misc">MISC</a>
+        <a
+          id="lang-switch"
+          href={localePath(otherLang, '/')}
+          class:list={['lang-switch', lang === 'ja' ? 'is-ja' : 'is-en']}
+          aria-label={lang === 'ja' ? 'Switch to English' : '日本語に切り替え'}
+        >
+          <svg viewBox="0 0 144 288" width="144" height="288" aria-hidden="true">
+            <defs>
+              <clipPath id="lang-semicircle">
+                <path d="M 0 6 A 138 138 0 0 1 0 282 Z" />
+              </clipPath>
+            </defs>
+            <g clip-path="url(#lang-semicircle)">
+              <rect x="0" y="0" width="144" height="288" fill="#132028" />
+              <g class="dial">
+                <rect
+                  class:list={['dial-bg', lang === 'ja' ? 'is-selected' : 'is-other']}
+                  x="-200"
+                  y="-56"
+                  width="400"
+                  height="200"
+                />
+                <rect
+                  class:list={['dial-bg', lang === 'en' ? 'is-selected' : 'is-other']}
+                  x="-200"
+                  y="144"
+                  width="400"
+                  height="200"
+                />
+                <text
+                  class:list={['lang-label', lang === 'ja' ? 'is-selected' : 'is-other']}
+                  x="80"
+                  y="132"
+                  text-anchor="middle"
+                >JA</text>
+                <text
+                  class:list={['lang-label', lang === 'en' ? 'is-selected' : 'is-other']}
+                  x="80"
+                  y="132"
+                  text-anchor="middle"
+                  transform="rotate(180 80 144)"
+                >EN</text>
+              </g>
+            </g>
+            <path class="rim" d="M 0 4 A 140 140 0 0 1 0 284" fill="none" stroke="#f8c067" stroke-width="4" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</Layout>
+
+<style is:inline>
+  .radial-container {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  .stage {
+    width: 1080px;
+    height: 1080px;
+    position: relative;
+    transform-origin: left center;
+  }
+
+  .pivot-point {
+    position: absolute;
+    left: 0;
+    top: 50%;
+  }
+
+  .radial-link {
+    position: absolute;
+    left: 0;
+    top: 0;
+    translate: 0 -50%;
+    white-space: nowrap;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 5rem;
+    color: var(--link-color);
+
+    transform-origin: left center;
+    padding-left: 250px;
+    transition: color 0.2s ease;
+  }
+
+  .radial-link:hover {
+    color: #132028;
+  }
+
+  .radial-link.about {
+    transform: rotate(-45deg);
+    --link-color: #ff83a8;
+  }
+
+  .radial-link.blog {
+    transform: rotate(0deg);
+    --link-color: #f8fc5d;
+  }
+
+  .radial-link.misc {
+    transform: rotate(45deg);
+    --link-color: #3fdee2;
+  }
+
+  .radial-link::before {
+    content: "";
+    position: absolute;
+
+    left: 0;
+    top: 50%;
+    transform-origin: left center;
+    transform: translateY(-50%);
+    z-index: -1;
+
+    width: 3400px;
+    height: 2000px;
+
+    background: var(--link-color);
+    opacity: 0.2;
+    transition: opacity 0.2s ease;
+
+    clip-path: polygon(5% 52.5%, 5% 47.5%, 100% 0, 100% 100%);
+  }
+
+  .radial-link:hover::before {
+    opacity: 1;
+  }
+
+  .lang-switch {
+    position: absolute;
+    left: 0;
+    top: 0;
+    translate: 0 -50%;
+    width: 144px;
+    height: 288px;
+    border-radius: 0 144px 144px 0;
+    z-index: 10;
+    display: block;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  .lang-switch svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .lang-switch .rim {
+    transition: opacity 0.2s ease;
+    opacity: 0.2;
+  }
+  .lang-switch:hover .rim,
+  .lang-switch.is-switching .rim {
+    opacity: 1;
+  }
+
+  .dial {
+    transform-box: view-box;
+    transform-origin: 0px 144px;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .lang-switch.is-ja .dial {
+    transform: rotate(45deg);
+  }
+
+  .lang-switch.is-ja.is-switching .dial {
+    transform: rotate(-45deg);
+  }
+
+  .lang-switch.is-en .dial {
+    transform: rotate(-45deg);
+  }
+
+  .lang-switch.is-en.is-switching .dial {
+    transform: rotate(45deg);
+  }
+
+  .dial-bg {
+    fill: #f8c067;
+    transition: opacity 0.2s ease;
+  }
+
+  .dial-bg.is-selected {
+    opacity: 0.2;
+  }
+
+  .dial-bg.is-other {
+    opacity: 0;
+  }
+
+  .lang-label {
+    font-family: 'Noto Sans Variable', sans-serif;
+    font-weight: 700;
+    font-size: 32px;
+    letter-spacing: 0.05em;
+    user-select: none;
+    transition: fill 0.2s ease;
+  }
+
+  .lang-label.is-selected {
+    fill: #132028;
+  }
+
+  .lang-label.is-other {
+    fill: #f8c067;
+  }
+
+  .lang-switch:hover .dial-bg.is-selected,
+  .lang-switch.is-switching .dial-bg.is-selected {
+    opacity: 0;
+  }
+
+  .lang-switch:hover .dial-bg.is-other,
+  .lang-switch.is-switching .dial-bg.is-other {
+    opacity: 1;
+  }
+
+  .lang-switch:hover .lang-label.is-other,
+  .lang-switch.is-switching .lang-label.is-other {
+    fill: #132028;
+  }
+</style>
+
+<script is:inline>
+  (function() {
+    const stage = document.getElementById('stage');
+    if (stage) {
+      function resize() {
+        const width = window.innerWidth;
+        const height = window.innerHeight;
+        const scale = Math.min(width / 1080, height / 1080);
+        stage.style.transform = `scale(${scale})`;
+      }
+
+      resize();
+      window.addEventListener('resize', resize);
+    }
+
+    const langSwitch = document.getElementById('lang-switch');
+    const dial = langSwitch ? langSwitch.querySelector('.dial') : null;
+    let navigating = false;
+
+    if (langSwitch && dial) {
+      langSwitch.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+          return;
+        }
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          return;
+        }
+        e.preventDefault();
+        if (navigating) return;
+        navigating = true;
+
+        const targetHref = langSwitch.href;
+        let done = false;
+        const go = () => {
+          if (done) return;
+          done = true;
+          window.location.href = targetHref;
+        };
+
+        dial.addEventListener('transitionend', (ev) => {
+          if (ev.propertyName === 'transform') go();
+        }, { once: true });
+
+        langSwitch.classList.add('is-switching');
+        window.setTimeout(go, 450);
+      });
+
+      window.addEventListener('pageshow', (e) => {
+        if (e.persisted) {
+          navigating = false;
+          langSwitch.classList.remove('is-switching');
+        }
+      });
+    }
+  })();
+</script>

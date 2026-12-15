@@ -7,6 +7,11 @@
     border: 0 solid;
 }
 
+*::selection {
+    background-color: #f8c067;
+    color: #132028;
+}
+
 body {
     background-color: #132028;
     color: #fffef6; 

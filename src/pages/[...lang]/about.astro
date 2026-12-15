@@ -1,0 +1,26 @@
+---
+import { getEntry, render } from 'astro:content';
+import { formatDate } from "../../utils";
+import { getLangFromParam, getLangStaticPaths } from "../../i18n";
+import Layout from "../../layouts/Layout.astro";
+
+export const getStaticPaths = getLangStaticPaths;
+
+const lang = getLangFromParam(Astro.params.lang);
+const entry = await getEntry('about', lang);
+if (!entry) return Astro.redirect('/404');
+
+const { Content } = await render(entry);
+---
+
+<Layout title={entry.data.title} desc={entry.data.desc} theme="about" lang={lang}>
+  <about id="content-wrap">
+    <div class="title">
+    <h1>{entry.data.title}</h1>
+      <time>
+        {formatDate(entry.data.date)}
+      </time>
+    </div>
+  <Content />
+  </about>
+</Layout>

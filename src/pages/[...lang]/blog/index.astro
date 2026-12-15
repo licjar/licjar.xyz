@@ -1,23 +1,28 @@
 ---
-import Layout from "../../layouts/Layout.astro"
-import { formatDate } from "../../utils"
+import Layout from "../../../layouts/Layout.astro";
+import { formatDate } from "../../../utils";
+import { getLangFromParam, getLangStaticPaths, isEntryInLang, localePath, stripLangPrefix } from "../../../i18n";
 import { getCollection } from "astro:content";
 
-const allPosts = await getCollection('blog', ({ data }) => {
+export const getStaticPaths = getLangStaticPaths;
+
+const lang = getLangFromParam(Astro.params.lang);
+
+const allPosts = await getCollection('blog', ({ id, data }) => {
+  if (!isEntryInLang(id, lang)) return false;
   return import.meta.env.PROD ? data.draft !== true : true;
 });
 
 const sortedPosts = allPosts.sort((a, b) => {
-    const diff =  b.data.date.valueOf() - a.data.date.valueOf()
+    const diff = b.data.date.valueOf() - a.data.date.valueOf();
     if (diff !== 0) {
         return diff;
     }
-    return a.id.localeCompare(b.id)
+    return a.id.localeCompare(b.id);
 });
-
 ---
 
-<Layout title = "BLOG" theme = "blog">
+<Layout title="BLOG" theme="blog" lang={lang}>
     <ul>
        {sortedPosts.map(post => (
       <li>
@@ -27,7 +32,7 @@ const sortedPosts = allPosts.sort((a, b) => {
           {formatDate(post.data.date)}
         </time>
       </span>
-        <a href={`/blog/${post.id}`}>
+        <a href={localePath(lang, `/blog/${stripLangPrefix(post.id, lang)}/`)}>
         <h2>{post.data.title}</h2>
         </a>
         <span>{post.data.desc}</span>

@@ -1,26 +1,29 @@
 ---
+import { localePath, type Lang } from '../i18n';
+
 interface Props {
   theme: 'top' | 'etc' | 'about' | 'blog' | 'misc';
+  lang?: Lang;
 }
 
-const { theme } = Astro.props;
+const { theme, lang = 'ja' } = Astro.props;
 
 const themeClass = `nav-${theme}`;
 ---
 
 <nav class={themeClass}>
     <div class="wrapper">
-        <a href="/" class='top'>
+        <a href={localePath(lang, '/')} class='top'>
         <img src="/images/expo-logo.png" class="top-logo"
         width = 32
         height = 32
         alt = "back to top"
         >
         </a>
-        <a href="/about/" class='about'>ABOUT</a>
-        <a href="/blog/" class='blog'>BLOG</a>
-        <a href="/misc/" class='misc'>MISC</a>
-        <a href="/rss.xml" class='rss'>
+        <a href={localePath(lang, '/about/')} class='about'>ABOUT</a>
+        <a href={localePath(lang, '/blog/')} class='blog'>BLOG</a>
+        <a href={localePath(lang, '/misc/')} class='misc'>MISC</a>
+        <a href={localePath(lang, '/rss.xml')} class='rss'>
         <img src="/images/rss.svg" class="rss-logo"
         width = 32
         height= 32

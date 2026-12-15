@@ -1,13 +1,16 @@
 ---
+import { localePath, type Lang } from '../i18n';
+
 interface Props {
   theme: 'top' | 'etc' | 'about' | 'blog' | 'misc';
+  lang?: Lang;
 }
 
-const { theme } = Astro.props;
+const { theme, lang = 'ja' } = Astro.props;
 ---
 <footer class={theme}>
     <span>
-        <a href="/">licjar</a>, <a href="/about/">CC BY-SA 4.0</a>
+        <a href={localePath(lang, '/')}>licjar</a>, <a href={localePath(lang, '/about/')}>CC BY-SA 4.0</a>
     </span>
 </footer>
 
