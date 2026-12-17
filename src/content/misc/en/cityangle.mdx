@@ -1,0 +1,23 @@
+---
+title: 'Geography Game!'
+date: 2026-12-17
+desc: 'cognitively speaking we are all secretly flat-earthers'
+---
+
+Originally published in Japanese [here](/misc/cityangle).
+
+import CityAngle from '../../../components/CityAngle.astro';
+
+## Game
+<CityAngle />
+
+## Rules
+
+- Shown above are bearings of different cities centered on a specific random city. Guess the city at the center.
+- For each wrong guess you make, the bearing to the guessed city is added to the diagram. 
+- The game uses a list of cities largely based on national capitals with some adjustments made to the geographic destribution by adding famous non-capitals and removing lesser known capitals. [Full list on GitHub](https://github.com/licjar/licjar.xyz/blob/main/src/data/cities.csv).
+- City names are in common English spellings, however diacritics have been removed for convenience.
+
+Yes, this is a debloated clone of [City Angle](https://visitwhale.com/city-angle/). I really liked the concept but was way too bothered by the bloat (and geographic bias) to play on that website.
+
+If you loved this game, you will probably also enjoy [Geographical Adventures by Sebastian Lague](https://sebastian.itch.io/geographical-adventures). It's testing basically the same skill, but is way fancier.
