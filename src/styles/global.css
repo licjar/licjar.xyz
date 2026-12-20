@@ -103,6 +103,30 @@ section[data-footnotes] {
       margin-block: 0.75rem;
       text-align: justify;
     }
+
+    & > img,
+    & > a.linked-image {
+      display: block;
+      margin-block-start: 1.5rem;
+    }
+
+    & > a.linked-image {
+      width: fit-content;
+      margin-inline: 0;
+      text-decoration: none;
+
+      & img {
+        display: block;
+      }
+    }
+
+    & > :is(h1, h2, h3, h4, h5, h6) + :is(img, a.linked-image) {
+      margin-block-start: 0;
+    }
+
+    & > :is(img, a.linked-image) + p {
+      margin-block-start: 0.5rem;
+    }
       & strong {
         font-weight: bolder;
       }
@@ -128,6 +152,7 @@ section[data-footnotes] {
 
       & img {
         margin-inline: 5px;
+        margin-block-start: 5px;
       }
 
       & figcaption {

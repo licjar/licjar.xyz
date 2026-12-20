@@ -1,0 +1,21 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import type { ComponentProps } from 'astro/types';
+
+type Props = Omit<ComponentProps<typeof Image>, 'src'> & {
+  src: ImageMetadata;
+  target?: '_blank' | '_self' | '_parent' | '_top';
+};
+
+const { src, target, ...rest } = Astro.props;
+---
+
+<a
+  href={src.src}
+  class="linked-image"
+  target={target}
+  rel={target === '_blank' ? 'noopener noreferrer' : undefined}
+>
+  <Image src={src} {...rest} />
+</a>
