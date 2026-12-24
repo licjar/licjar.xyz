@@ -32,6 +32,11 @@ code {
     font-family: 'Source Code Pro Variable';
 }
 
+em,
+i {
+    font-family: 'Noto Serif Variable', 'Noto Sans Variable';
+}
+
 h1,
 h2,
 h3,
